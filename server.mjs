@@ -1,7 +1,7 @@
 import http from 'node:http';
 
 const PORT = Number(process.env.PORT || 3000);
-const VERSION = process.env.APP_VERSION || 'v1';
+const VERSION = process.env.APP_VERSION || 'v2';
 const GIT_SHA = process.env.GIT_SHA || 'dev';
 
 const server = http.createServer((req, res) => {
