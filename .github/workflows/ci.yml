@@ -1,0 +1,21 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax and health check
+        run: |
+          node --check server.mjs
+          PORT=3456 APP_VERSION=ci GIT_SHA=${{ github.sha }} node server.mjs &
+          PID=$!
+          sleep 1
+          curl -fsS http://127.0.0.1:3456/health | grep '"status":"ok"'
+          kill $PID || true
